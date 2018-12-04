@@ -71,7 +71,7 @@ function draw() {
     // add current frame into recorder
     recorder.addFrame();
 
-    if (frameCount === 100) recorder.export.download(); // stop the recorder and download the gif when frameCount is 100
+    if (frameCount === 100) recorder.download(); // stop the recorder and download the gif when frameCount is 100
     // if (frameCount === 100) {
     //      var recordGif = recorder.export(); // export the record gif to a p5Gif object
     //    }
