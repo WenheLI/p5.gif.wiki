@@ -52,7 +52,6 @@ console.log(recorder.delay);
 ```js
 var gif = null;
 var recorder = null;
-var recordStarted = false;
 
 function setup() {
     createCanvas(400, 400);
@@ -68,22 +67,14 @@ function draw() {
     rotate(frameCount / 200.0);
     polygon(0, 0, 100, 3);
     pop();
+    
+    // add current frame into recorder
+    recorder.addFrame();
 
-    if (recordStarted == false && frameCount < 300) {
-
-        recordStarted = true; // mark record as started
-        recorder.start(); // start recording
-
-    } else if (recordStarted == true && frameCount > 300) {
-
-        recordStarted = false; // mark record as stopped
-        recorder.stop(); // stop recording
-        recorder.finish(function (myGif) { // finish recording, a p5gif instance will be returned in the callback
-            gif = myGif; // save the instance
-            gif.download(); // download the gif
-        });
-
-    }
+    if (frameCount === 100) recorder.export.download(); // stop the recorder and download the gif when frameCount is 100
+    // if (frameCount === 100) {
+          var recordGif = recorder.export(); // export the record gif to a p5Gif object
+        }
 }
 
 // an example in p5js official website to draw rotating shapes
