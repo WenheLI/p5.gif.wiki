@@ -73,8 +73,8 @@ function draw() {
 
     if (frameCount === 100) recorder.export.download(); // stop the recorder and download the gif when frameCount is 100
     // if (frameCount === 100) {
-          var recordGif = recorder.export(); // export the record gif to a p5Gif object
-        }
+    //      var recordGif = recorder.export(); // export the record gif to a p5Gif object
+    //    }
 }
 
 // an example in p5js official website to draw rotating shapes
