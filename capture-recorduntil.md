@@ -9,7 +9,7 @@
 
 ## capture.startUntil(config)
 
-A anchor setting to automaticly stop recording when some circumstance meets.
+An anchor setting to automatically stop recording when some circumstance meets.
 
 ## startUntil Config
 
@@ -45,9 +45,9 @@ function callback(recorder) {
 function setup() {
     createCanvas(400, 400);
 
-    p5Gif.capture().startUntil({ frame: 10 }, callback);
-    // Or p5Gif.capture().startUntil({ milliSecond: 500 }, callback);
-    // Or p5Gif.capture().startUntil({ second: 3 }, callback);
+    p5Gif.capture().recorduntil({ frame: 10 }, callback);
+    // Or p5Gif.capture().recorduntil({ milliSecond: 500 }, callback);
+    // Or p5Gif.capture().recorduntil({ second: 3 }, callback);
     
 }
 
