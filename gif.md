@@ -1,25 +1,79 @@
 # Gif Class
 
 - [**p5Gif Intance**]()
-  - [p5Gif.Gif](gif)
-  - [p5Gif.loadGif -> new p5Gif.Gif()](gif#constructor)
-  - [p5Gif.capture -> new p5Gif.Capture()](capture#constructor)
 
 ## Constructor
 
-This allows you to load gif from local file, online source and p5Image Arrray.
+This allows you to load gif from a local file, online source, and p5Image Array.
+```javascript
+  var gif = new p5Gif.Gif(fileUrl, [gifConfig]);
+```
 
-###Config
+### Config
 
 ```javascript
 gifConfig = {
-    width:,
-    height:,
-    
+    width: Number,   // display width
+    height: Number,  // display height
+    repeat: Boolean, // if you want to repeat play the gif
+    delay: Array // delay for every frame 
 }
 ```
 
-### Load gif from local file 
+### Getter
+You can get attribute of the object by the below code. (Note you can not change the attribute via getter)
+- delay
+    ```javascript  
+     gif.delay // return an array describing the delay of every frame 
+    ```
+- src
+    ```javascript
+     gif.src //return the gif url. It will return null if you create gif from p5Image
+    ```
+- isLoading
+    ```javascript
+     gif.isLoading // return if the gif is loaded
+    ```
+- frames
+    ``` javascript
+      gif.frames // return frames in the format of p5Image array
+     ```
+- repeat
+     ```javascript
+      gif.repeat // return if the gif will repeat
+     ```
+- height
+     ``` javascript
+      gif.height // return gif's height
+     ```
+- width
+    ```javascript
+       gif.width // return gif's width
+    ```
+
+### Setter
+You can use setter to set specific attribute.
+- repeat
+- height
+     ``` javascript
+      gif.height = h // set the height to h
+     ```
+- width
+    ```javascript
+       gif.width = w // set the width to w
+    ```
+- repeat
+     ```javascript
+      gif.repeat = true // set repeat to true. Repeat only accept boolean
+     ```
+- delay
+    ```javascript  
+     gif.delay = [1,2,...] // set every frame different delay. The array length must match the frame length.
+     gif.delay = 10 // set every frame's delay to 10
+    ```
+
+### Example
+#### Load gif from local file 
 ```javascript
 var myGif = null;
 
@@ -40,7 +94,7 @@ function draw() {
 }
 ```
 
-### Load gif from online source
+#### Load gif from online source
 ```javascript
 var myGif = null;
 var gifLink = "https://media.giphy.com/media/oyx4Eq7XrXhEF9852l/giphy.gif";
@@ -62,7 +116,7 @@ function draw() {
 }
 ```
 
-### Load gif with p5Image
+#### Load gif with p5Image
 ```javascript
 var myGif = null;
 
