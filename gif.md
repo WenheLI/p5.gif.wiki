@@ -36,7 +36,7 @@ You can get attribute of the object by the below code. (Note you can not change 
     ```
 - frames
     ``` javascript
-      gif.frames // return frames in the format of p5Image array
+      gif.frames // return frames in the format of p5Image array; You can directly apply change onto this frames.
      ```
 - repeat
      ```javascript
@@ -156,4 +156,16 @@ function setup() {
 
 function draw() {
 }
+```
+
+## Effects
+
+The p5Gif wraps methods of p5Image related with image effect.
+
+### filter()
+
+Just like p5Image, filter took one parameter of what kind of filter want to take.
+```javascript
+let gif = new p5Gif.loadGif(url);
+gif.filter('gray')
 ```
