@@ -47,6 +47,10 @@ The framerate of gif to record. (Unit: fps) `default: 10`
 console.log(recorder.delay);
 ```
 
+## Note
+
+If you want to use the custom framerate, please use the `start()` and `stop()`.
+
 ## Example
 
 ```js
