@@ -21,7 +21,8 @@ var config = {
     width: -1, 
     height: -1,
     framerate: 10,
-    repeat: false;
+    repeat: false,
+    webgl: false
 };
 recorder = p5Gif.capture(config);
 ```
@@ -45,6 +46,17 @@ The framerate of gif to record. (Unit: fps) `default: 10`. Note that the framera
 #### config.repeat
 
 If you want your exported gif to be looping over, you need to set it as true. 
+
+#### config.webgl
+
+If you want to use webgl to render and display gif, you need to set it as true. In addition, be sure to set the p5 canvas as webgl while init it. 
+
+```js=
+function setup() {
+  createCanvas(200, 200, WEBGL);
+  recorder = p5Gif.capture({framerate: 60, webgl: true});
+}
+```
 
 ## Getters
 
