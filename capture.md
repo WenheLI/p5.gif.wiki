@@ -20,7 +20,8 @@ var config = {
     left: 0,
     width: -1, 
     height: -1,
-    framerate: 10
+    framerate: 10,
+    repeat: false;
 };
 recorder = p5Gif.capture(config);
 ```
@@ -39,7 +40,11 @@ The width, height of the capture range. (Unit: canvas pixel, -1 meaning the size
 
 #### config.framerate
 
-The framerate of gif to record. (Unit: fps) `default: 10`
+The framerate of gif to record. (Unit: fps) `default: 10`. Note that the framerate is limited to below 30 fps.
+
+#### config.repeat
+
+If you want your exported gif to be looping over, you need to set it as true. 
 
 ## Getters
 
